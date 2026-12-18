@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   // postgres.js, nodemailer and web-push are Node-only; keep them out of the bundler.
   serverExternalPackages: ["postgres", "nodemailer", "web-push"],
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
