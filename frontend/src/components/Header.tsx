@@ -6,6 +6,7 @@ import React from "react";
  * Header component - logo, portal name, and logout button.
  */
 import { useAuth } from "@/lib/auth";
+import { HALL_ALT, HALL_TITLE } from "@/lib/hall";
 import Image from "next/image";
 
 export default function Header() {
@@ -18,14 +19,14 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Image
             src="/logo.webp"
-            alt="Hall 12 Marathas"
+            alt={HALL_ALT}
             width={36}
             height={36}
             className="rounded-lg"
             priority unoptimized />
           <div className="flex flex-col">
             <span className="text-sm font-semibold text-text-primary leading-tight">
-              Hall 12 - Marathas
+              {HALL_TITLE}
             </span>
             {user && (
               <span className="text-[11px] text-text-muted leading-tight capitalize">

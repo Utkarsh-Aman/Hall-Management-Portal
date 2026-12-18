@@ -5,9 +5,16 @@
 This portal is built in the open for two reasons:
 
 - **Residents can build the features they want.** Anyone living in the hall can open an issue, pick one up, or send a pull request. The whole app is one Next.js project with a documented API (see [`frontend/docs/api/`](frontend/docs/api/README.md)), so a new contributor can add a page or an endpoint without learning a second stack.
-- **Other halls can run their own copy.** Fork it, change the hall name, logo and a few settings, point it at your own Supabase project and Vercel account, and you have a working mess portal. Nothing in the code is tied to Hall 12 beyond branding and the institute email domain.
+- **Other halls can run their own copy.** Fork it, set `NEXT_PUBLIC_HALL_NUMBER`, `NEXT_PUBLIC_HALL_NAME` (optional; leave empty if none) and `NEXT_PUBLIC_HALL_EMAIL` in your environment variables (all default to Hall 12 / Marathas / `hall12@iitk.ac.in`), replace `frontend/public/logo.webp` and `frontend/public/icons/`, point it at your own Supabase project and Vercel account, and you have a working mess portal.
 
 Contributions of any size are welcome: bug reports, copy fixes, new features, or a hall-specific fork that others can learn from.
+
+## License & Redistribution
+
+This project is open source and may be freely used, modified, and redistributed, subject to one condition: any deployed or redistributed version must retain the following attribution on the login page :
+
+> Made with 💖 by Mess and Canteen Secretary, Hall XII  
+> Utkarsh Aman
 
 ## What it does
 
@@ -85,7 +92,7 @@ frontend/drizzle/manual/add_rate_limits_to_existing_db.sql
 
 ```bash
 npm run db:migrate   # applies frontend/drizzle/*.sql
-npm run db:seed      # creates the hall_office admin (admin@hall12 / SEED_ADMIN_PASSWORD or Hall12kaAdmin!)
+npm run db:seed      # creates the hall_office admin (admin@hall<NEXT_PUBLIC_HALL_NUMBER>, default admin@hall12 / SEED_ADMIN_PASSWORD or Hall<number>kaAdmin!)
 ```
 
 ### 3. Run
@@ -100,7 +107,7 @@ npm run build
 
 ### 4. First login
 
-Use the seeded hall_office admin (`admin@hall12`). You must change the password on first login. Then upload the student roll CSV, download setup codes, and create mess staff / worker accounts.
+Use the seeded hall_office admin (`admin@hall12`, or `admin@hall<NEXT_PUBLIC_HALL_NUMBER>` for other halls). You must change the password on first login. Then upload the student roll CSV, download setup codes, and create mess staff / worker accounts.
 
 ## Deploying to Vercel (Hobby)
 

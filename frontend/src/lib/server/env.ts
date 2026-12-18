@@ -6,6 +6,7 @@
  */
 
 import { z } from "zod";
+import { HALL_NUMBER } from "../hall";
 
 const boolish = (defaultValue: boolean) =>
   z.preprocess((value) => {
@@ -34,7 +35,7 @@ const envSchema = z.object({
   SMTP_PORT: z.coerce.number().int().positive().default(587),
   SMTP_USER: z.string().default(""),
   SMTP_PASS: z.string().default(""),
-  SMTP_FROM: z.string().default("noreply@hall12.iitk.ac.in"),
+  SMTP_FROM: z.string().default(`noreply@hall${HALL_NUMBER}.iitk.ac.in`),
 
   // Web Push (VAPID). All three must be set for notifications; otherwise push
   // sending is silently skipped and subscription endpoints return 503.

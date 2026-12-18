@@ -20,6 +20,7 @@ import PasswordInput from "@/components/ui/PasswordInput";
 import { apiFetch } from "@/lib/api";
 import { useAuth, getRoleHome } from "@/lib/auth";
 import { useToast } from "@/components/ui/Toast";
+import { HALL_ALT, HALL_LABEL, HALL_TITLE } from "@/lib/hall";
 import { isMustChangePassword, type LoginResponse } from "@/types";
 
 type Mode = "login" | "setup-code" | "setup-password";
@@ -190,7 +191,7 @@ export default function LoginPage() {
         skipAuth: true,
       });
       setUser(data.user, data.access_token);
-      toast("Account created! Welcome to Hall 12.", "success");
+      toast(`Account created! Welcome to ${HALL_LABEL}.`, "success");
       router.push("/student/dashboard");
     } catch (err: unknown) {
       const error = err as Error;
@@ -201,7 +202,7 @@ export default function LoginPage() {
   };
 
   const title =
-    mode === "login" ? "Hall 12 - Marathas" : mode === "setup-code" ? "Set up your account" : "Complete your profile";
+    mode === "login" ? HALL_TITLE : mode === "setup-code" ? "Set up your account" : "Complete your profile";
   const subtitle =
     mode === "login"
       ? "Hall Management Portal"
@@ -214,7 +215,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         {/* Logo + title */}
         <div className="flex flex-col items-center mb-8">
-          <Image src="/logo.webp" alt="Hall 12 Marathas" width={80} height={80} className="rounded-2xl mb-4" priority unoptimized />
+          <Image src="/logo.webp" alt={HALL_ALT} width={80} height={80} className="rounded-2xl mb-4" priority unoptimized />
           <h1 className="text-xl font-bold text-text-primary">{title}</h1>
           <p className="text-sm text-text-muted mt-1 text-center">{subtitle}</p>
         </div>

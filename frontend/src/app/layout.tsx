@@ -5,6 +5,7 @@ import { AuthProvider } from "@/lib/auth";
 import { ToastProvider } from "@/components/ui/Toast";
 import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
 import InstallPrompt from "@/components/pwa/InstallPrompt";
+import { HALL_LABEL, HALL_NAME, HALL_PORTAL_TITLE, HALL_ROMAN } from "@/lib/hall";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,10 +14,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Hall 12 - Marathas Portal",
-  description:
-    "Hall Management Portal for IIT Kanpur Hall of Residence XII (Marathas)",
-  applicationName: "Hall 12 Portal",
+  title: HALL_PORTAL_TITLE,
+  description: HALL_NAME
+    ? `Hall Management Portal for IIT Kanpur Hall of Residence ${HALL_ROMAN} (${HALL_NAME})`
+    : `Hall Management Portal for IIT Kanpur Hall of Residence ${HALL_ROMAN}`,
+  applicationName: `${HALL_LABEL} Portal`,
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Hall 12",
+    title: HALL_LABEL,
     statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },

@@ -3,9 +3,9 @@
  *
  *   npm run db:seed
  *
- * Idempotent: does nothing if `admin@hall12` already exists. The password comes
- * from SEED_ADMIN_PASSWORD (default: Hall12kaAdmin!) and must be changed on
- * first login (must_change_password = true).
+ * Idempotent: does nothing if `admin@hall<HALL_NUMBER>` already exists. The
+ * password comes from SEED_ADMIN_PASSWORD (default: Hall<HALL_NUMBER>kaAdmin!)
+ * and must be changed on first login (must_change_password = true).
  */
 
 import { loadEnvConfig } from "@next/env";
@@ -17,10 +17,11 @@ async function main() {
   const { getDb, getSql } = await import("../src/lib/server/db/client");
   const { users } = await import("../src/lib/server/db/schema");
   const { hashPassword } = await import("../src/lib/server/auth/password");
+  const { HALL_ADMIN_IDENTIFIER, HALL_EMAIL, HALL_NUMBER } = await import("../src/lib/hall");
 
   const db = getDb();
-  const identifier = "admin@hall12";
-  const password = process.env.SEED_ADMIN_PASSWORD || "Hall12kaAdmin!";
+  const identifier = HALL_ADMIN_IDENTIFIER;
+  const password = process.env.SEED_ADMIN_PASSWORD || `Hall${HALL_NUMBER}kaAdmin!`;
 
   try {
     const [existing] = await db
@@ -38,7 +39,7 @@ async function main() {
       .insert(users)
       .values({
         identifier,
-        email: "hall12@iitk.ac.in",
+        email: HALL_EMAIL,
         passwordHash: await hashPassword(password),
         role: "hall_office",
         name: "Hall Office Admin",

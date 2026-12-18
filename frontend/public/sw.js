@@ -1,4 +1,4 @@
-/* Hall 12 Portal service worker.
+/* Hall Management Portal service worker.
  *
  * Strategy:
  *  - /api/*            never cached (always network)
@@ -84,7 +84,7 @@ self.addEventListener("fetch", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  let payload = { title: "Hall 12", body: "", url: "/student/dashboard", tag: undefined };
+  let payload = { title: "Mess Portal", body: "", url: "/student/dashboard", tag: undefined };
   try {
     if (event.data) payload = { ...payload, ...event.data.json() };
   } catch {

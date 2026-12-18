@@ -7,6 +7,7 @@
 
 import nodemailer, { type Transporter } from "nodemailer";
 
+import { HALL_EMAIL, HALL_LABEL, HALL_NAME, HALL_NUMBER } from "../hall";
 import { getEnv } from "./env";
 
 let transporter: Transporter | null = null;
@@ -60,11 +61,16 @@ export async function sendEmail(to: string, subject: string, body: string): Prom
 
 /** Send a 6-digit OTP verification email (same wording as the FastAPI backend). */
 export function sendOtpEmail(to: string, otp: string): Promise<void> {
-  const subject = "Hall 12 - Your Verification Code";
+  const subject = `${HALL_LABEL} - Your Verification Code`;
+  const portalName = HALL_NAME ? `${HALL_LABEL} (${HALL_NAME}) Portal` : `${HALL_LABEL} Portal`;
+  const contactEmails =
+    HALL_NUMBER === "12" && !process.env.NEXT_PUBLIC_HALL_EMAIL?.trim()
+      ? `${HALL_EMAIL} and utkarsh24@iitk.ac.in`
+      : HALL_EMAIL;
   const body =
-    `Your verification code for Hall 12 (Marathas) Portal is:\n\n` +
+    `Your verification code for ${portalName} is:\n\n` +
     `    ${otp}\n\n` +
     `This code expires in 10 minutes. Do not share it with anyone. ` +
-    `If this was not done by you immediately contact hall office and Mess secretary and forward this mail to hall12@iitk.ac.in and utkarsh24@iitk.ac.in stating the same.`;
+    `If this was not done by you immediately contact hall office and Mess secretary and forward this mail to ${contactEmails} stating the same.`;
   return sendEmail(to, subject, body);
 }

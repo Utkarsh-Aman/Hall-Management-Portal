@@ -15,6 +15,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { useAuth, getRoleHome } from "@/lib/auth";
 import { useToast } from "@/components/ui/Toast";
+import { HALL_ALT } from "@/lib/hall";
 import type { LoginResponse } from "@/types";
 
 type Step = "email" | "otp" | "password";
@@ -131,7 +132,7 @@ export default function ForgotPasswordPage() {
         <div className="flex flex-col items-center mb-6">
           <Image
             src="/logo.webp"
-            alt="Hall 12 Marathas"
+            alt={HALL_ALT}
             width={64}
             height={64}
             className="rounded-2xl mb-3"

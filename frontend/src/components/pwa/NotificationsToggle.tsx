@@ -12,6 +12,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { HALL_LABEL } from "@/lib/hall";
 
 import { useToast } from "@/components/ui/Toast";
 import {
@@ -108,7 +109,7 @@ export default function NotificationsToggle({ variant }: Props) {
             <p className="text-sm font-semibold text-text-primary">Get notified</p>
             <p className="text-xs text-text-muted mt-1">
               {support === "needs-install"
-                ? "Add Hall 12 to your home screen (Share → Add to Home Screen), then turn on notifications from Profile."
+                ? `Add ${HALL_LABEL} to your home screen (Share → Add to Home Screen), then turn on notifications from Profile.`
                 : "New notices, hall office messages and a heads-up before extras booking closes."}
             </p>
           </div>

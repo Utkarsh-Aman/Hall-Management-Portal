@@ -10,6 +10,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { HALL_LABEL } from "@/lib/hall";
 
 const DISMISS_KEY = "hmp.install.dismissedAt";
 const DISMISS_DAYS = 14;
@@ -96,12 +97,12 @@ export default function InstallPrompt() {
   return (
     <div
       role="dialog"
-      aria-label="Install the Hall 12 app"
+      aria-label={`Install the ${HALL_LABEL} app`}
       className="fixed inset-x-3 bottom-20 sm:bottom-4 sm:left-auto sm:right-4 sm:w-80 z-40 glass-card rounded-2xl p-4 shadow-xl animate-fade-in"
     >
       <div className="flex items-start gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-text-primary">Add Hall 12 to your home screen</p>
+          <p className="text-sm font-semibold text-text-primary">Add {HALL_LABEL} to your home screen</p>
           <p className="text-xs text-text-muted mt-1">
             {showIosHint && !installEvent
               ? /iphone|ipad|ipod/i.test(navigator.userAgent)

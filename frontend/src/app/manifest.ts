@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { HALL_LABEL, HALL_ROMAN } from "@/lib/hall";
 
 /**
  * Web app manifest (served at /manifest.webmanifest). Makes the portal
@@ -6,9 +7,9 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Hall 12 Mess Portal",
-    short_name: "Hall 12",
-    description: "Mess menu, extras booking and notices for IIT Kanpur Hall of Residence XII.",
+    name: `${HALL_LABEL} Mess Portal`,
+    short_name: HALL_LABEL,
+    description: `Mess menu, extras booking and notices for IIT Kanpur Hall of Residence ${HALL_ROMAN}.`,
     id: "/",
     start_url: "/",
     scope: "/",
