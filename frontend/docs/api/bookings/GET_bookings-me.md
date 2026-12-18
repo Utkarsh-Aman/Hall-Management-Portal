@@ -39,8 +39,9 @@ Bookings are ordered by `booked_at` descending.
 
 ## Business rules
 
-- `running_total` ignores the date filters: it is the sum of `total_price`
-  over all of the student's bookings whose status is not `cancelled` or
+- `running_total` ignores the `start_date`/`end_date` query filters and instead
+  sums `total_price` over the student's bookings from the 1st of the current
+  IST month onward (by `item.date`) whose status is not `cancelled` or
   `cancel_requested` (so `booked`, `served` and `missed` all count).
 
 ## Changes vs FastAPI

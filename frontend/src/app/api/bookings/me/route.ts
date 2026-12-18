@@ -7,6 +7,7 @@ import { and, desc, eq, gte, lte, notInArray, sql, type SQL } from "drizzle-orm"
 import type { NextRequest } from "next/server";
 
 import { requireRole } from "@/lib/server/auth/guard";
+import { istMonthStart } from "@/lib/server/dates";
 import { getDb } from "@/lib/server/db/client";
 import { extrasBookings, extrasItems } from "@/lib/server/db/schema";
 import { handleRoute, json, parseQuery } from "@/lib/server/http";
@@ -34,13 +35,18 @@ export const GET = handleRoute(async (req: NextRequest) => {
     .where(and(...conditions))
     .orderBy(desc(extrasBookings.bookedAt));
 
-  // Global running total: every booking that is not cancelled / cancel-requested.
+  const monthStart = istMonthStart();
+
+  // Monthly running total: bookings from the 1st of the current IST month (by
+  // meal date) that are not cancelled / cancel-requested.
   const [{ total }] = await db
     .select({ total: sql<string>`coalesce(sum(${extrasBookings.totalPrice}), 0)` })
     .from(extrasBookings)
+    .innerJoin(extrasItems, eq(extrasBookings.itemId, extrasItems.id))
     .where(
       and(
         eq(extrasBookings.studentId, me.id),
+        gte(extrasItems.date, monthStart),
         notInArray(extrasBookings.status, ["cancelled", "cancel_requested"])
       )
     );

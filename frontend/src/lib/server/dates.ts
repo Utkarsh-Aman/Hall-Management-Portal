@@ -41,6 +41,11 @@ export function istToday(now: Date = new Date()): string {
   return istNow(now).date;
 }
 
+/** First day of the current calendar month in India (YYYY-MM-01). */
+export function istMonthStart(now: Date = new Date()): string {
+  return `${istToday(now).slice(0, 7)}-01`;
+}
+
 /** Add `days` to a YYYY-MM-DD string. */
 export function addDays(ymd: string, days: number): string {
   const d = new Date(`${ymd}T00:00:00Z`);
